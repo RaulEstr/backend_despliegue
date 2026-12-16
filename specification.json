@@ -1,0 +1,325 @@
+{
+  "application": {
+    "name": "Gestión de Cine",
+    "description": "API CRUD para la gestión de un cine: películas, salas, asientos, sesiones, usuarios, compras y entradas.",
+    "uses_reservations": false
+  },
+  "entities": [
+    {
+      "name": "Pelicula",
+      "source_name": "Pelicula",
+      "role": null,
+      "snake": "pelicula",
+      "plural": "peliculas",
+      "endpoint": "/api/peliculas/",
+      "fields": [
+        {
+          "name": "titulo",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "genero",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "duracion",
+          "type": "positive_integer",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "clasificacion_edad",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "resumen",
+          "type": "text",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "imagen",
+          "type": "url",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "fecha_estreno",
+          "type": "date",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "director",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "activa",
+          "type": "boolean",
+          "required": true,
+          "unique": false
+        }
+      ],
+      "relations": []
+    },
+    {
+      "name": "Sala",
+      "source_name": "Sala",
+      "role": null,
+      "snake": "sala",
+      "plural": "salas",
+      "endpoint": "/api/salas/",
+      "fields": [
+        {
+          "name": "numero",
+          "type": "positive_integer",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "nombre",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "tipo",
+          "type": "string",
+          "required": true,
+          "unique": false
+        }
+      ],
+      "relations": []
+    },
+    {
+      "name": "Asiento",
+      "source_name": "Asiento",
+      "role": null,
+      "snake": "asiento",
+      "plural": "asientos",
+      "endpoint": "/api/asientos/",
+      "fields": [
+        {
+          "name": "fila",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "numero",
+          "type": "positive_integer",
+          "required": true,
+          "unique": false
+        }
+      ],
+      "relations": [
+        {
+          "field": "sala",
+          "target": "Sala",
+          "type": "many_to_one",
+          "on_delete": "protect",
+          "related_name": "asientos"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "uniq_asiento_sala_fila_numero",
+          "fields": [
+            "sala",
+            "fila",
+            "numero"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sesion",
+      "source_name": "Sesion",
+      "role": null,
+      "snake": "sesion",
+      "plural": "sesiones",
+      "endpoint": "/api/sesiones/",
+      "fields": [
+        {
+          "name": "fecha_hora_inicio",
+          "type": "datetime",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "idioma",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "subtitulos",
+          "type": "boolean",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "precio_base",
+          "type": "decimal",
+          "required": true,
+          "unique": false,
+          "min_value": 0
+        }
+      ],
+      "relations": [
+        {
+          "field": "pelicula",
+          "target": "Pelicula",
+          "type": "many_to_one",
+          "on_delete": "protect",
+          "related_name": "sesiones"
+        },
+        {
+          "field": "sala",
+          "target": "Sala",
+          "type": "many_to_one",
+          "on_delete": "protect",
+          "related_name": "sesiones"
+        }
+      ]
+    },
+    {
+      "name": "Usuario",
+      "source_name": "Usuario",
+      "role": null,
+      "snake": "usuario",
+      "plural": "usuarios",
+      "endpoint": "/api/usuarios/",
+      "fields": [
+        {
+          "name": "nombre",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "apellidos",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "telefono",
+          "type": "string",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "fecha_nacimiento",
+          "type": "date",
+          "required": true,
+          "unique": false
+        },
+        {
+          "name": "rol",
+          "type": "string",
+          "required": true,
+          "unique": false
+        }
+      ],
+      "relations": []
+    },
+    {
+      "name": "Compra",
+      "source_name": "Compra",
+      "role": null,
+      "snake": "compra",
+      "plural": "compras",
+      "endpoint": "/api/compras/",
+      "fields": [
+        {
+          "name": "fecha_compra",
+          "type": "datetime",
+          "required": true,
+          "unique": false,
+          "auto": true,
+          "editable": false
+        },
+        {
+          "name": "precio_total",
+          "type": "decimal",
+          "required": true,
+          "unique": false,
+          "min_value": 0
+        }
+      ],
+      "relations": [
+        {
+          "field": "usuario",
+          "target": "Usuario",
+          "type": "many_to_one",
+          "on_delete": "protect",
+          "related_name": "compras"
+        }
+      ]
+    },
+    {
+      "name": "Entrada",
+      "source_name": "Entrada",
+      "role": null,
+      "snake": "entrada",
+      "plural": "entradas",
+      "endpoint": "/api/entradas/",
+      "fields": [
+        {
+          "name": "precio_final",
+          "type": "decimal",
+          "required": true,
+          "unique": false,
+          "min_value": 0
+        }
+      ],
+      "relations": [
+        {
+          "field": "compra",
+          "target": "Compra",
+          "type": "many_to_one",
+          "related_name": "entradas"
+        },
+        {
+          "field": "sesion",
+          "target": "Sesion",
+          "type": "many_to_one",
+          "on_delete": "protect",
+          "related_name": "entradas"
+        },
+        {
+          "field": "asiento",
+          "target": "Asiento",
+          "type": "many_to_one",
+          "on_delete": "protect",
+          "related_name": "entradas"
+        }
+      ],
+      "constraints": [
+        {
+          "name": "uniq_entrada_sesion_asiento",
+          "fields": [
+            "sesion",
+            "asiento"
+          ]
+        }
+      ]
+    }
+  ],
+  "uses_reservations": false
+}
