@@ -3,6 +3,10 @@
 venv/
 env/
 
+#docs
+doc
+doc/
+
 # Python
 __pycache__/
 *.pyc
